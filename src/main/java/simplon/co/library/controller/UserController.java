@@ -17,9 +17,6 @@ public class UserController {
     @Autowired
     private UserService userService;
 
-    @Autowired
-    private MyAppConfig myAppConfig;
-
     @GetMapping
     public Iterable<User> getAllUsers() {
         return userService.getAllUsers();
