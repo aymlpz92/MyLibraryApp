@@ -35,13 +35,6 @@ public class UserController {
         return userService.saveUser(user);
     }
 
-    @PatchMapping("/{id}")
-    public User updateUser(@PathVariable UUID id) {
-        User user = userService.getUserById(id).orElseThrow(() -> new RuntimeException("Aucun utilisateur trouvé"));
-        user.setPassword(myAppConfig.passwordEncoder().encode(user.getPassword()));
-        return userService.saveUser(user);
-    }
-
     @DeleteMapping("/{id}")
     public void deleteUser(@PathVariable UUID id) {
         userService.deleteUser(id);
